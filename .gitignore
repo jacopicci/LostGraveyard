@@ -72,3 +72,13 @@ Plugins/**/Intermediate/*
 
 # Cache files for the editor to use
 DerivedDataCache/*
+
+# Pack di terze parti (Fab / Marketplace): non ridistribuibili, si riscaricano da Fab
+Content/Megaplant_Library/
+Content/KV_Foliage/
+Content/MWLandscapeAutoMaterial/
+Content/Fab/Megascans/
+
+# Materiale di terzi non ridistribuibile (Mixamo, pala di Fab)
+Content/Mixamo/
+Content/Fab/Shovel/
