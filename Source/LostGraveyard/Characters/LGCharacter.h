@@ -22,8 +22,7 @@ public:
 	void DebugHit(float Amount);
 
 	virtual void TakeHit_Implementation(const FLGHitInfo& HitInfo) override;
-	UFUNCTION(BlueprintCallable, Category = "Combat")
-	void ApplyMeleeHit(float Damage);
+
 protected:
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;

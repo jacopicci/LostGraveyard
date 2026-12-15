@@ -19,11 +19,11 @@ public:
 	ULGHealthComponent();
 
 	/** Energia Massima: nell'HUD del GDD è percentuale*/
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Health", meta = (ClampMin = "1"))
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Health", meta = (ClampMin = "1"))
 	float MaxEnergy = 100.f;
 	
 	/** Numero Massimo di vite a inizio partita*/
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Health", meta = (ClampMin = "1"))
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Health", meta = (ClampMin = "1"))
 	int32 MaxLives = 3;
 	// Chiamato quando il personaggio muore, non passa parametri
 	UPROPERTY(BlueprintAssignable, Category = "Health")

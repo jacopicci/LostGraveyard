@@ -5,7 +5,7 @@
 #include "EnhancedInputComponent.h"
 #include "InputMappingContext.h"
 #include "Engine/LocalPlayer.h"
-
+#include "Blueprint/UserWidget.h"
 void ALGPlayerController::BeginPlay()
 {
 	Super::BeginPlay();
@@ -29,4 +29,23 @@ void ALGPlayerController::SetupInputComponent()
 void ALGPlayerController::TogglePause()
 {
 	SetPause(!IsPaused());
+	if (IsPaused()) {
+		if (IsValid(PauseMenuClass) && !IsValid(PauseMenu))
+		{
+			PauseMenu = CreateWidget<UUserWidget>(this, PauseMenuClass);
+		}
+		if (PauseMenu) {
+			PauseMenu->AddToViewport();
+		}
+		SetInputMode(FInputModeGameAndUI());
+		SetShowMouseCursor(true);
+	}
+	else {
+		if (PauseMenu) {
+			PauseMenu->RemoveFromParent();
+		}
+		SetInputMode(FInputModeGameOnly());
+		SetShowMouseCursor(false);
+
+	}
 }
